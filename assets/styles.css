@@ -634,6 +634,63 @@ img {
   font-size: .75rem;
 }
 
+/* Four cards read better as two rows of two than as three and one. */
+.cards-pairs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+/* ---------- AI projects ---------- */
+
+.ai-cards {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.card-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.ai-body {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  min-width: 0;
+}
+
+.ai-body .tags,
+.ai-body .product-actions {
+  margin-top: 0;
+}
+
+.ai-shot {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.ai-points {
+  display: grid;
+  gap: .7rem;
+}
+
+.ai-points li {
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.ai-points strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
 /* ---------- more link ---------- */
 
 .more-link {
@@ -891,6 +948,10 @@ img {
 
   .hero-portrait {
     order: -1;
+  }
+
+  .card-ai {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ship-shot {

@@ -17,8 +17,10 @@ assets/
   styles.css                  design tokens + layout
   main.js                     theme switch, EN/PT-BR switch, contribution chart
   avatar.png                  portrait
-  indilo.png, takonto.png,    app icons for the three main apps
-    playlock.png
+  takonto.png, playlock.png   app icons for the two main apps
+  routehub.png, agent-sync.png  icons for the AI projects
+  routehub-control-center.webp  RouteHub screenshot
+  indilo.png                  app icon
   culto-domestico.png         Play Store app icon on white, for the timeline
   pirates-game.webp           2014 screenshot of the first repo, for the timeline
   icons/                      original project logos and favicons for the cards
@@ -42,15 +44,15 @@ scripts/generate-brand-assets.cjs  optional artwork export tool
 instead of running it through Jekyll. Nothing here needs a build step, and files
 are served under the names they have in the repo.
 
-The featured section leads with my three apps on the App Store:
-[**Indilo**](https://apps.apple.com/br/app/indilo/id6818150840),
+The page leads with my two main apps,
 [**Takonto**](https://apps.apple.com/br/app/takonto/id6818135080) and
-[**Playlock**](https://apps.apple.com/br/app/playlock/id6825380433). Each card
-links to the App Store listing and the app's public website, and uses the app
-icon copied from that site's assets. The next section features **Mini Ping**,
-**Bolão da Mega**, and **Food Racer**, followed by open-source projects and
-experiments, then the timeline. Each section uses the same heading spacing and
-card layout. Card actions sit at the bottom so their links align across a row.
+[**Playlock**](https://apps.apple.com/br/app/playlock/id6825380433). Next comes
+**AI projects**: [**RouteHub**](https://github.com/1ucas/route-hub), with a
+screenshot from its public site, and **Agent Sync**, which is not released yet.
+Agent Sync's repository is private, so its card has no link. Then come
+**Indilo**, **Mini Ping**, **Bolão da Mega** and **Food Racer**, followed by
+open-source projects and experiments, and the timeline. Card actions sit at the
+bottom so their links align across a row.
 
 Card logos come from each project's existing app icon, favicon, or published
 branding. Chordify and Excalitabs use their original README images, clipped in
@@ -73,6 +75,7 @@ about what the date means:
 - **Web products** (Mini Ping, Bolão da Mega, Food Racer): first commit, since
   their launch dates are not recorded here.
 - **Mobile West**: the year it was founded. **Agent Sync** is listed as *soon*.
+  **RouteHub** uses its first commit.
 
 Projects whose repositories are private link to their public website or store
 listing, never to the repository. Agent Sync has neither yet, so it has no link.
@@ -152,8 +155,8 @@ document, which silently produced `assets/assets/art/...`.
 
 ## The stats section
 
-The tiles are hand-counted from public repositories: 49 own repos (forks
-excluded), 32 stars, and 12 years — the earliest commit is `pirates-game`'s
+The tiles are hand-counted from public repositories: 50 own repos (forks
+excluded), 34 stars, and 12 years — the earliest commit is `pirates-game`'s
 "Initial Commit", authored 2014-06-18. Note that predates the GitHub account
 itself (created May 2016); that repository carries imported history, so go by
 commit dates rather than by when the repo was created.
