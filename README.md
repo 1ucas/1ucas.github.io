@@ -44,7 +44,7 @@ instead of running it through Jekyll. Nothing here needs a build step, and files
 are served under the names they have in the repo.
 
 The amber band under the hero introduces me through a small panel: each button is
-an annoyance, each entry the project it led to. The annoyance lives in `.itch-q`
+a problem, each entry the project that solves it. The problem lives in `.itch-q`
 inside its entry, and `main.js` builds the buttons from those, so adding one
 means adding a single `.itch-item`. Without JS it is a plain list. Only personal
 projects belong there, and nothing on the page should read as looking for work.

@@ -94,9 +94,9 @@
     });
   }
 
-  /* ---------- annoyances panel ----------
-     Each project carries its annoyance in .itch-q. Here those become the
-     buttons; without JS the annoyances and projects are a plain list. */
+  /* ---------- problems panel ----------
+     Each project carries the problem it solves in .itch-q. Here those become the
+     buttons; without JS the problems and projects are a plain list. */
 
   var itch = document.getElementById("itch");
   var itchItems = itch ? Array.prototype.slice.call(itch.querySelectorAll(".itch-item")) : [];
