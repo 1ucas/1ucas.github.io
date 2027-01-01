@@ -68,9 +68,10 @@ locally.
 ## The timeline
 
 A hand-curated list of projects, newest first, grouped by year. Each year is a
-dot on one rail, with its projects beside it as tiles, up to four across. Store
-apps get a card with their icon and store badge; the 2014 entry, the first
-repository on record, gets a teal card with a screenshot of the game.
+dot on one rail, with its projects beside it as tiles, up to four across. The
+highlighted projects (RouteHub, Playlock, Takonto and Culto Doméstico) get a
+card with their icon and a badge; the 2014 entry, the first repository on
+record, gets a teal card with a screenshot of the game.
 
 Entries are dated by different events, so the section makes no single claim
 about what the date means:
@@ -79,8 +80,7 @@ about what the date means:
 - **Open-source repos**: creation date of the public repository.
 - **Web products** (Mini Ping, Bolão da Mega, Food Racer): first commit, since
   their launch dates are not recorded here.
-- **Mobile West**: the year it was founded. **Agent Sync** is listed as *soon*.
-  **RouteHub** uses its first commit.
+- **RouteHub**: first commit. **Agent Sync** is listed as *soon*.
 
 Projects whose repositories are private link to their public website or store
 listing, never to the repository. Agent Sync has neither yet, so it has no link.
