@@ -89,8 +89,60 @@
       var next = root.lang === "pt-BR" ? "en" : "pt";
       applyLang(next);
       store.set("lang", next);
+      refreshItch();
       chartFromDataset();   /* month labels and tooltips follow the language */
     });
+  }
+
+  /* ---------- problems panel ----------
+     Each project carries the problem it solves in .itch-q. Here those become the
+     buttons; without JS the problems and projects are a plain list. */
+
+  var itch = document.getElementById("itch");
+  var itchItems = itch ? Array.prototype.slice.call(itch.querySelectorAll(".itch-item")) : [];
+  var itchLine = document.getElementById("itch-text");
+  var itchOn = 0;
+  var itchTimer = null;
+
+  function itchText(i) {
+    return itchItems[i].querySelector(".itch-q").textContent.trim();
+  }
+
+  function showItch(i, type) {
+    itchOn = i;
+    itchItems.forEach(function (hit, n) { hit.classList.toggle("is-on", n === i); });
+    Array.prototype.forEach.call(document.getElementById("itch-chips").children, function (chip, n) {
+      chip.textContent = itchText(n);
+      chip.setAttribute("aria-pressed", n === i ? "true" : "false");
+    });
+
+    var text = itchText(i);
+    clearInterval(itchTimer);
+    if (!type || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      itchLine.textContent = text;
+      return;
+    }
+    var at = 0;
+    itchLine.textContent = "";
+    itchTimer = setInterval(function () {
+      itchLine.textContent = text.slice(0, ++at);
+      if (at >= text.length) clearInterval(itchTimer);
+    }, 22);
+  }
+
+  function refreshItch() {
+    if (itch) showItch(itchOn, false);
+  }
+
+  if (itch) {
+    itchItems.forEach(function (hit, i) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.addEventListener("click", function () { showItch(i, true); });
+      document.getElementById("itch-chips").appendChild(chip);
+    });
+    itch.classList.add("is-live");
+    refreshItch();
   }
 
   /* ---------- sticky header hairline ---------- */

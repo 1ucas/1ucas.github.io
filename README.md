@@ -17,8 +17,11 @@ assets/
   styles.css                  design tokens + layout
   main.js                     theme switch, EN/PT-BR switch, contribution chart
   avatar.png                  portrait
-  indilo.png, takonto.png,    app icons for the three main apps
-    playlock.png
+  takonto.png, playlock.png   app icons for the two main apps
+  routehub.png, agent-sync.png  icons for the AI projects
+  routehub-control-center.webp  RouteHub screenshot
+  indilo.png                  app icon
+  ai-study-guide.webp         AI Study Guide screenshot
   culto-domestico.png         Play Store app icon on white, for the timeline
   pirates-game.webp           2014 screenshot of the first repo, for the timeline
   icons/                      original project logos and favicons for the cards
@@ -30,8 +33,6 @@ assets/
   favicon.svg                 rounded browser version of the same mark
   art/                        generated artwork
     hero.webp                 backdrop behind the hero
-    chord|build|study|        one strip per featured project
-      layers|network.webp
     lost.webp                 404 backdrop
 robots.txt, sitemap.xml
 .nojekyll                     serve the files as-is, no Jekyll build
@@ -42,15 +43,21 @@ scripts/generate-brand-assets.cjs  optional artwork export tool
 instead of running it through Jekyll. Nothing here needs a build step, and files
 are served under the names they have in the repo.
 
-The featured section leads with my three apps on the App Store:
-[**Indilo**](https://apps.apple.com/br/app/indilo/id6818150840),
+The amber band under the hero introduces me through a small panel: each button is
+a problem, each entry the project that solves it. The problem lives in `.itch-q`
+inside its entry, and `main.js` builds the buttons from those, so adding one
+means adding a single `.itch-item`. Without JS it is a plain list. Only personal
+projects belong there, and nothing on the page should read as looking for work.
+
+After that come my two main apps,
 [**Takonto**](https://apps.apple.com/br/app/takonto/id6818135080) and
-[**Playlock**](https://apps.apple.com/br/app/playlock/id6825380433). Each card
-links to the App Store listing and the app's public website, and uses the app
-icon copied from that site's assets. The next section features **Mini Ping**,
-**Bolão da Mega**, and **Food Racer**, followed by open-source projects and
-experiments, then the timeline. Each section uses the same heading spacing and
-card layout. Card actions sit at the bottom so their links align across a row.
+[**Playlock**](https://apps.apple.com/br/app/playlock/id6825380433). Next comes
+**AI projects**: [**RouteHub**](https://github.com/1ucas/route-hub), with a
+screenshot from its public site, and **Agent Sync**, which is not released yet.
+Agent Sync's repository is private, so its card has no link. Then come
+**Indilo**, **Mini Ping**, **Bolão da Mega** and **Food Racer**, followed by
+open-source projects and experiments, and the timeline. Card actions sit at the
+bottom so their links align across a row.
 
 Card logos come from each project's existing app icon, favicon, or published
 branding. Chordify and Excalitabs use their original README images, clipped in
@@ -73,6 +80,7 @@ about what the date means:
 - **Web products** (Mini Ping, Bolão da Mega, Food Racer): first commit, since
   their launch dates are not recorded here.
 - **Mobile West**: the year it was founded. **Agent Sync** is listed as *soon*.
+  **RouteHub** uses its first commit.
 
 Projects whose repositories are private link to their public website or store
 listing, never to the repository. Agent Sync has neither yet, so it has no link.
@@ -94,7 +102,7 @@ Colours are CSS custom properties defined once at the top of `styles.css`. The
 contribution squares derive their five steps from `--accent` with `color-mix`,
 so re-theming the accent re-themes the chart for free.
 
-Both HTML pages version the stylesheet URL with the first 12 characters of its
+Both HTML pages version the stylesheet URL (and `index.html` its script) with the first 12 characters of its
 SHA-256 hash. Whenever `styles.css` changes, update `?v=` in `index.html` and
 `404.html` so a cached stylesheet cannot leave new markup without its styles.
 
@@ -135,25 +143,21 @@ flat vector poster art, minimal geometric, deep navy blue and amber gold,
 clean screen print, limited palette, no text, no letters, no people
 ```
 
-with only the subject changing per image — sound waves for Chordify, an
-isometric blueprint for Xcodebuilder, a constellation for the study guide, and
-so on. Three seeds were rendered per prompt and the best kept.
+with only the subject changing per image. Three seeds were rendered per prompt
+and the best kept.
 
-Two things worth knowing before regenerating: the model is far better at
-abstract pattern than at literal objects, so prompts that name a *texture* beat
-prompts that name a *thing*; and card strips are cropped to a horizontal band
-before export, because CSS `cover` on a square source would otherwise slice an
-arbitrary part of the composition.
+Worth knowing before regenerating: the model is far better at abstract pattern
+than at literal objects, so prompts that name a *texture* beat prompts that name
+a *thing*.
 
-Card art is wired through `data-art="<key>"` on `.card-art`, with the `url()`
-living in `styles.css`. That is deliberate — a `url()` inside a custom property
-set from the HTML resolves against the stylesheet that consumes it, not the
-document, which silently produced `assets/assets/art/...`.
+Project cards do not use generated art. Their previews (`.peek`) are text or
+inline SVG showing what the project does, and AI Study Guide and RouteHub use
+real screenshots, so they stay sharp on high-density screens.
 
 ## The stats section
 
-The tiles are hand-counted from public repositories: 49 own repos (forks
-excluded), 32 stars, and 12 years — the earliest commit is `pirates-game`'s
+The tiles are hand-counted from public repositories: 50 own repos (forks
+excluded), 34 stars, and 12 years — the earliest commit is `pirates-game`'s
 "Initial Commit", authored 2014-06-18. Note that predates the GitHub account
 itself (created May 2016); that repository carries imported history, so go by
 commit dates rather than by when the repo was created.
